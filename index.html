@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MM Belo Real Estate</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#1a3c34" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">MM Belo</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Find Your Next Home with MM Belo</h1>
+    <p>Trusted real estate listings — browse, and book a viewing in minutes.</p>
+    <a href="listings.html" class="btn-primary">Browse Listings</a>
+  </section>
+
+  <section class="featured">
+    <h2>Featured Listings</h2>
+    <div id="featured-listings" class="listings-grid">
+      <!-- Populated by JS -->
+      <p>Loading listings...</p>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2>Contact MM Belo</h2>
+    <p>Phone: +234 813 340 4084</p>
+    <p>Email: muhammedmustapha910@gmail.com</p>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MM Belo Real Estate. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/listings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

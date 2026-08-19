@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Listings — MM Belo Real Estate</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="css/style.css" />
+  <meta name="theme-color" content="#1a3c34" />
+</head>
+<body>
+
+  <header class="navbar">
+    <div class="logo">MM Belo</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="listings.html">Listings</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+  </header>
+
+  <section class="listings-page">
+    <h2>All Listings</h2>
+
+    <form id="filter-form" class="filter-form">
+      <input type="text" id="filter-location" placeholder="Location" />
+      <select id="filter-type">
+        <option value="">Any type</option>
+        <option value="apartment">Apartment</option>
+        <option value="house">House</option>
+        <option value="land">Land</option>
+      </select>
+      <select id="filter-bedrooms">
+        <option value="">Any bedrooms</option>
+        <option value="1">1+</option>
+        <option value="2">2+</option>
+        <option value="3">3+</option>
+        <option value="4">4+</option>
+      </select>
+      <input type="number" id="filter-min-price" placeholder="Min price" />
+      <input type="number" id="filter-max-price" placeholder="Max price" />
+      <button type="submit" class="btn-primary">Filter</button>
+    </form>
+
+    <div id="all-listings" class="listings-grid">
+      <p>Loading listings...</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2026 MM Belo Real Estate. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="js/supabase-client.js"></script>
+  <script src="js/listings.js"></script>
+  <script src="js/app.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      loadAllListings(); // load all on page open
+
+      document.getElementById("filter-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        loadAllListings({
+          location: document.getElementById("filter-location").value,
+          propertyType: document.getElementById("filter-type").value,
+          bedrooms: document.getElementById("filter-bedrooms").value,
+          minPrice: document.getElementById("filter-min-price").value,
+          maxPrice: document.getElementById("filter-max-price").value,
+        });
+      });
+    });
+  </script>
+</body>
+</html>
